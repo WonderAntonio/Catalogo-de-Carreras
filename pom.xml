@@ -1,35 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Archivo de configuración de Maven para el Catálogo Oficial de Carreras - UASD.
+    Define la identidad del proyecto, la versión de Java, la dependencia de MySQL
+    y cómo ejecutar la aplicación con "mvn exec:java".
+-->
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
                              https://maven.apache.org/xsd/maven-4.0.0.xsd">
 
+    <!-- Versión del modelo de POM; para Maven 3 y superiores siempre es 4.0.0 -->
     <modelVersion>4.0.0</modelVersion>
+
+    <!-- Identidad del proyecto: grupo, nombre del artefacto y versión -->
     <groupId>com.uasd</groupId>
     <artifactId>uasd-catalogo</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>
-        <maven.compiler.source>17</maven.compiler.source>
-        <maven.compiler.target>17</maven.compiler.target>
+        <!--
+            Compila para Java 17. Con "release" el código funciona en Java 17 o
+            superior (21, 25, etc.) sin importar la versión instalada.
+        -->
+        <maven.compiler.release>17</maven.compiler.release>
+        <!-- Codificación de los archivos fuente, necesaria para las tildes y la ñ -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
 
     <dependencies>
-        <!-- MySQL Driver -->
+        <!-- Driver JDBC de MySQL: permite que Java se conecte a la base de datos -->
         <dependency>
             <groupId>com.mysql</groupId>
             <artifactId>mysql-connector-j</artifactId>
             <version>9.1.0</version>
-    </dependency>   
+        </dependency>   
     </dependencies>           
         
     <build>
         <plugins>
+            <!--
+                Plugin que permite ejecutar la aplicación desde la terminal con
+                "mvn compile exec:java", sin generar un .jar.
+            -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.1.0</version>
                 <configuration>
+                    <!-- Clase con el método main que se ejecuta al iniciar -->
                     <mainClass>com.uasd_Catalog.Main</mainClass>
                 </configuration>
             </plugin>
