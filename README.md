@@ -29,13 +29,13 @@ El catálogo incluido en `db/init.sql` contiene **9 facultades, 50 escuelas y 12
 
 ## Tecnologías utilizadas
 
-| Tecnología | Versión          | Uso                                   |
-| ---------- | ---------------- | ------------------------------------- |
-| Java       | 17 o superior    | Lenguaje principal                    |
-| Swing      | —                | Interfaz gráfica de escritorio        |
-| MySQL      | 8.0              | Base de datos                         |
-| Maven      | 3.8+             | Gestión de dependencias y compilación |
-| JDBC       | MySQL Connector/J 9.1.0 | Conexión entre Java y MySQL    |
+| Tecnología | Versión                 | Uso                                   |
+| ---------- | ----------------------- | ------------------------------------- |
+| Java       | 17 o superior           | Lenguaje principal                    |
+| Swing      | —                       | Interfaz gráfica de escritorio        |
+| MySQL      | 8.0                     | Base de datos                         |
+| Maven      | 3.8+                    | Gestión de dependencias y compilación |
+| JDBC       | MySQL Connector/J 9.1.0 | Conexión entre Java y MySQL           |
 
 > El proyecto se compila con `maven.compiler.release=17`, por lo que funciona con Java 17, 21, 25 o cualquier versión posterior.
 
@@ -131,10 +131,10 @@ Te pedirá tu contraseña de MySQL. Si el comando `mysql` no es reconocido, agre
 
 Por seguridad, las credenciales **no están escritas en el código**: la aplicación las lee de variables de entorno.
 
-| Variable           | Obligatoria | Por defecto                                                                                      |
-| ------------------ | ----------- | ------------------------------------------------------------------------------------------------ |
-| `UASD_DB_PASSWORD` | Sí\*        | vacía                                                                                            |
-| `UASD_DB_USER`     | No          | `root`                                                                                           |
+| Variable           | Obligatoria | Por defecto                                                                                             |
+| ------------------ | ----------- | ------------------------------------------------------------------------------------------------------- |
+| `UASD_DB_PASSWORD` | Sí\*        | vacía                                                                                                   |
+| `UASD_DB_USER`     | No          | `root`                                                                                                  |
 | `UASD_DB_URL`      | No          | `jdbc:mysql://localhost:3306/uasd_catalog?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true` |
 
 \* Solo si tu MySQL tiene contraseña.
@@ -171,16 +171,16 @@ La primera ejecución puede tardar un poco porque Maven descarga automáticament
 
 ## Solución de errores comunes
 
-| Error                                        | Causa                                         | Solución                                                                                                           |
-| -------------------------------------------- | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `'mvn' is not recognized`                    | Maven no está en el PATH                      | Agrega la carpeta `bin` de Maven a las variables de entorno y reabre la terminal                                   |
-| `'mysql' is not recognized`                  | MySQL no está en el PATH                      | Agrega `C:\Program Files\MySQL\MySQL Server 8.0\bin` al PATH                                                       |
-| `release version X not supported`            | Maven usa una versión de Java demasiado vieja | Instala Java 17 o superior y verifica con `mvn -version` que la línea `Java version` muestre 17 o más              |
-| `Access denied for user 'root'`              | Contraseña incorrecta o sin definir           | Define la variable de entorno `UASD_DB_PASSWORD` en la misma terminal (Paso 3)                                     |
-| `Unknown database 'uasd_catalog'`            | No se ejecutó el `init.sql`                   | Ejecuta el archivo `db/init.sql` en MySQL (Paso 2)                                                                 |
-| `Table 'facultades' already exists`          | El `init.sql` ya se había ejecutado           | Borra la base de datos y vuelve a ejecutar el script (ver nota del Paso 2)                                         |
-| `Communications link failure`                | MySQL no está corriendo                       | Inicia el servicio MySQL desde el Administrador de servicios de Windows                                            |
-| `No sources to compile` / `no POM in this directory` | Estás en una carpeta equivocada       | Sitúate en la carpeta que contiene el `pom.xml`                                                                    |
+| Error                                                | Causa                                         | Solución                                                                                              |
+| ---------------------------------------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `'mvn' is not recognized`                            | Maven no está en el PATH                      | Agrega la carpeta `bin` de Maven a las variables de entorno y reabre la terminal                      |
+| `'mysql' is not recognized`                          | MySQL no está en el PATH                      | Agrega `C:\Program Files\MySQL\MySQL Server 8.0\bin` al PATH                                          |
+| `release version X not supported`                    | Maven usa una versión de Java demasiado vieja | Instala Java 17 o superior y verifica con `mvn -version` que la línea `Java version` muestre 17 o más |
+| `Access denied for user 'root'`                      | Contraseña incorrecta o sin definir           | Define la variable de entorno `UASD_DB_PASSWORD` en la misma terminal (Paso 3)                        |
+| `Unknown database 'uasd_catalog'`                    | No se ejecutó el `init.sql`                   | Ejecuta el archivo `db/init.sql` en MySQL (Paso 2)                                                    |
+| `Table 'facultades' already exists`                  | El `init.sql` ya se había ejecutado           | Borra la base de datos y vuelve a ejecutar el script (ver nota del Paso 2)                            |
+| `Communications link failure`                        | MySQL no está corriendo                       | Inicia el servicio MySQL desde el Administrador de servicios de Windows                               |
+| `No sources to compile` / `no POM in this directory` | Estás en una carpeta equivocada               | Sitúate en la carpeta que contiene el `pom.xml`                                                       |
 
 Si la ventana se abre pero muestra un mensaje de error al cargar el catálogo, revisa las variables de entorno del Paso 3 y que MySQL esté en ejecución.
 
@@ -202,13 +202,13 @@ Inicio ──► Main ──► CatalogoCarrerasUASD (ventana)
 
 ### Clases
 
-| Archivo                     | Responsabilidad                                                                                                  |
-| --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `Main.java`                 | Punto de entrada: configura el aspecto visual (Nimbus) y abre la ventana principal.                              |
-| `CatalogoCarrerasUASD.java` | Ventana principal: tabla, combo de facultades, buscador, barra de estado y lógica de filtrado.                   |
-| `CatalogoDB.java`           | Acceso a datos: lee la configuración del entorno, mantiene una sola conexión y carga el catálogo completo.       |
-| `Carrera.java`              | Modelo de datos inmutable de una carrera, con la lógica de búsqueda sin tildes ni mayúsculas.                    |
-| `Benchmark.java`            | Prueba de rendimiento que compara el comportamiento original con el optimizado.                                   |
+| Archivo                     | Responsabilidad                                                                                            |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `Main.java`                 | Punto de entrada: configura el aspecto visual (Nimbus) y abre la ventana principal.                        |
+| `CatalogoCarrerasUASD.java` | Ventana principal: tabla, combo de facultades, buscador, barra de estado y lógica de filtrado.             |
+| `CatalogoDB.java`           | Acceso a datos: lee la configuración del entorno, mantiene una sola conexión y carga el catálogo completo. |
+| `Carrera.java`              | Modelo de datos inmutable de una carrera, con la lógica de búsqueda sin tildes ni mayúsculas.              |
+| `Benchmark.java`            | Prueba de rendimiento que compara el comportamiento original con el optimizado.                            |
 
 ### Base de datos
 
@@ -283,16 +283,3 @@ Catálogo_Carreras/
 <img width="1286" height="773" alt="image" src="https://github.com/user-attachments/assets/622d3ce6-38d8-4afe-a802-03e2edd436fc" />
 
 ---
-
-## Autores
-
-Estudiantes de Licenciatura en Informática — UASD
-
-| Nombre                    | Matrícula |
-| ------------------------- | --------- |
-| Nelson Arjuna Mendoza     | 100643232 |
-| Cristal Leidy Del Rosario | 100635951 |
-| Edward Cedano             | 100630954 |
-| Eduard D. Castro Pérez    | 100597934 |
-| Jomil Mota                | 100617004 |
-| Wondel Antonio Alonso     | 100604431 |
